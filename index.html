@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#174f46">
+<title>Moj Bosanski – Dein Lerncoach</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--green:#174f46;--mint:#e7f2ed;--cream:#fbfaf6;--ink:#17231f;--muted:#65736d;--line:#dce5df;--gold:#e7b85c}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--green);color:white;padding:22px 20px 25px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.9}.brand{font-weight:750;letter-spacing:.3px}
+h1{font-size:27px;line-height:1.15;margin:23px 0 8px}header p{margin:0;color:#dcebe5;font-size:14px}
+main{max-width:680px;margin:auto;padding:18px 16px 40px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-3px}
+.stat,.panel,.lesson{background:white;border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:20px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}
+h2{font-size:18px;margin:23px 2px 11px}.muted{color:var(--muted);font-size:13px}
+.progress{height:8px;background:#e8eeea;border-radius:20px;overflow:hidden;margin:10px 0 5px}.progress i{display:block;height:100%;background:#4b927d;width:0}
+button{border:0;border-radius:12px;padding:13px 16px;font-weight:650;font-size:15px;cursor:pointer}
+.primary{background:var(--green);color:white;width:100%}.secondary{background:var(--mint);color:var(--green)}.quiet{background:transparent;color:var(--green);padding:9px}
+.pill{display:inline-block;background:var(--mint);color:var(--green);border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700}
+.word{font-size:27px;font-weight:750;margin:15px 0 4px}.pron{font-size:13px;color:var(--muted);margin-bottom:13px}
+.answer{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;font-size:16px;margin:8px 0 10px;background:#fff;color:var(--ink)}
+.feedback{padding:12px;border-radius:12px;margin:10px 0;font-size:14px;display:none}.good{background:#e8f4ec;color:#205d3d}.bad{background:#fff0e8;color:#8a4224}
+.tabs{display:flex;gap:8px;margin:18px 0}.tabs button{flex:1;background:#edf1ee;color:var(--muted);padding:10px 5px;font-size:13px}.tabs button.active{background:var(--green);color:white}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item strong{display:block}.item small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+.hidden{display:none!important}.choice{display:block;width:100%;text-align:left;background:#f4f7f5;color:var(--ink);margin:7px 0;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><div class="top"><span class="brand">🌿 MOJ BOSANSKI</span><span>Dein täglicher Lerncoach</span></div>
+<h1>Malo po malo.<br>Schritt für Schritt.</h1><p>5–10 Minuten Bosnisch – mit viel Wiederholung und echtem Alltagswortschatz.</p></header>
+<main>
+<section class="stats">
+ <div class="stat"><b id="streak">0 🔥</b><span>Tage in Folge</span></div>
+ <div class="stat"><b id="learned">0</b><span>gelernt</span></div>
+ <div class="stat"><b id="due">0</b><span>heute fällig</span></div>
+</section>
+<div class="progress"><i id="bar"></i></div><div class="muted" id="progressText">Dein Lernweg beginnt heute.</div>
+<div class="tabs"><button class="active" data-tab="today">Heute</button><button data-tab="words">Wortschatz</button><button data-tab="path">Lernstufen</button></div>
+<section id="today">
+ <div class="panel"><span class="pill">DEIN 5–10-MINUTEN-TRAINING</span><h2 style="margin-top:12px">Wiederholen, sprechen, anwenden</h2><p class="muted">Dein Training mischt fällige Wiederholungen mit neuen Sätzen für Smalltalk und Alltag.</p><button class="primary" id="start">Training starten</button></div>
+ <div id="session" class="lesson hidden" style="margin-top:12px">
+  <div class="top" style="color:var(--muted)"><span id="counter">Karte 1</span><span id="kind">Wiederholung</span></div>
+  <div class="word" id="prompt">Zdravo</div><div class="pron" id="hint">Was bedeutet das auf Deutsch?</div>
+  <div id="choices"></div><input id="typed" class="answer hidden" autocomplete="off" placeholder="Deine Antwort auf Deutsch">
+  <div id="feedback" class="feedback"></div>
+  <button class="primary" id="check">Antwort prüfen</button>
+  <div id="rate" class="hidden"><p class="muted">Wie sicher warst du?</p><div style="display:flex;gap:8px"><button class="secondary" data-rate="1" style="flex:1">Schwer</button><button class="secondary" data-rate="2" style="flex:1">Okay</button><button class="secondary" data-rate="3" style="flex:1">Leicht</button></div></div>
+ </div>
+ <div class="panel" style="margin-top:12px"><strong>💬 Satz des Tages</strong><div class="word" style="font-size:22px">Kako si?</div><div>Wie geht es dir?</div><p class="muted">Antwort: <b>Dobro sam, hvala.</b> – Mir geht es gut, danke.</p></div>
+</section>
+<section id="words" class="hidden"><div class="panel"><h2 style="margin-top:0">Dein Wortschatz</h2><p class="muted">Tippe auf „Kennen“ wenn du ein Wort schon sicher kannst. Im Training tauchen Wörter immer wieder auf.</p><div id="wordlist"></div></div></section>
+<section id="path" class="hidden"><div class="panel"><h2 style="margin-top:0">Deine 8 Lernstufen</h2><div class="item"><strong>1. Ankommen</strong><small>Begrüßung, Aussprache, erste Alltagsfloskeln</small></div><div class="item"><strong>2. Über mich</strong><small>Pronomen, sein, Name, Herkunft, Befinden</small></div><div class="item"><strong>3. Alltag erzählen</strong><small>Präsens und häufige Verben</small></div><div class="item"><strong>4. Dinge beschreiben</strong><small>Geschlecht, Mehrzahl, Essen und Einkaufen</small></div><div class="item"><strong>5. Sicherer sprechen</strong><small>Die sieben Fälle – in kleinen Portionen</small></div><div class="item"><strong>6. Zeit und Pläne</strong><small>Vergangenheit und Zukunft</small></div><div class="item"><strong>7. Gespräche führen</strong><small>Wortstellung, Fragen und Antworten</small></div><div class="item"><strong>8. Im echten Leben</strong><small>Smalltalk, Reisen, Familie und spontane Situationen</small></div></div></section>
+</main><footer>Standardbosnisch · Schwerpunkt: Wiederholung & Alltag<br>Dein Lernstand wird auf diesem Gerät gespeichert.</footer>
+<script>
+const data=[
+["Zdravo","Hallo","Begrüßung","Wiederholung"],["Dobro jutro","Guten Morgen","Begrüßung","Wiederholung"],["Dobar dan","Guten Tag","Begrüßung","Wiederholung"],["Dobro veče","Guten Abend","Begrüßung","Wiederholung"],["Kako si?","Wie geht es dir?","Smalltalk","Wiederholung"],["Dobro sam, hvala.","Mir geht es gut, danke.","Smalltalk","Wiederholung"],["A ti?","Und dir?","Smalltalk","Wiederholung"],["Kako se zoveš?","Wie heißt du?","Kennenlernen","Wiederholung"],["Zovem se…","Ich heiße…","Kennenlernen","Wiederholung"],["Drago mi je.","Freut mich.","Kennenlernen","Wiederholung"],["Odakle si?","Woher kommst du?","Kennenlernen","Wiederholung"],["Ja sam iz Njemačke.","Ich komme aus Deutschland.","Kennenlernen","Wiederholung"],["Šta radiš danas?","Was machst du heute?","Alltag","Wiederholung"],["Danas radim.","Heute arbeite ich.","Alltag","Wiederholung"],["Imaš li vremena?","Hast du Zeit?","Alltag","Wiederholung"],["Vidimo se kasnije.","Wir sehen uns später.","Alltag","Wiederholung"],["Može, hvala.","Gerne, danke.","Alltag","Wiederholung"],["Ne razumijem.","Ich verstehe nicht.","Unterwegs","Wiederholung"],["Možeš li ponoviti?","Kannst du das wiederholen?","Unterwegs","Wiederholung"],["Koliko košta?","Wie viel kostet das?","Einkaufen","Wiederholung"],["Jednu kafu, molim.","Einen Kaffee, bitte.","Café","Wiederholung"],["Račun, molim.","Die Rechnung, bitte.","Café","Wiederholung"],["Šta ima novo?","Was gibt es Neues?","Smalltalk","Wiederholung"],["Nema ništa posebno.","Nichts Besonderes.","Smalltalk","Wiederholung"],["Kakvi su ti planovi za vikend?","Was sind deine Pläne fürs Wochenende?","Smalltalk","Wiederholung"]
+];
+let state=JSON.parse(localStorage.getItem("mb-state")||"{}");state.cards=state.cards||{};state.streak=state.streak||0;state.last=state.last||"";
+const today=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem("mb-state",JSON.stringify(state));renderStats()}
+function due(i){let c=state.cards[i];return !c||!c.next||c.next<=today()}
+function renderStats(){let learned=Object.keys(state.cards).filter(k=>state.cards[k].seen).length;document.getElementById("learned").textContent=learned;document.getElementById("due").textContent=data.filter((_,i)=>due(i)).length;document.getElementById("streak").textContent=state.streak+" 🔥";document.getElementById("bar").style.width=(learned/data.length*100)+"%";document.getElementById("progressText").textContent=learned+" von "+data.length+" Ausdrücken geübt."}
+function renderWords(){document.getElementById("wordlist").innerHTML=data.map((d,i)=>`<div class="item"><strong>${d[0]}</strong><small>${d[1]} · ${d[2]}</small></div>`).join("")}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));["today","words","path"].forEach(t=>document.getElementById(t).classList.toggle("hidden",t!==b.dataset.tab));});
+let queue=[],pos=0,current=null,answered=false,correct=false;
+function start(){let dueList=data.map((d,i)=>i).filter(due);let fresh=data.map((d,i)=>i).filter(i=>!state.cards[i]?.seen);queue=[...dueList.slice(0,8)];fresh.slice(0,4).forEach(i=>{if(!queue.includes(i))queue.push(i)});if(!queue.length)queue=data.map((d,i)=>i).slice(0,6);pos=0;document.getElementById("session").classList.remove("hidden");showCard();document.getElementById("session").scrollIntoView({behavior:"smooth",block:"start"})}
+function showCard(){if(pos>=queue.length){document.getElementById("session").innerHTML='<h2>Sehr gut! 🎉</h2><p>Dein Training für heute ist geschafft. Morgen warten die nächsten Wiederholungen auf dich.</p><button class="primary" onclick="location.reload()">Fertig</button>';if(state.last!==today()){state.streak++;state.last=today()}save();return}
+current=queue[pos];let d=data[current];answered=false;correct=false;document.getElementById("counter").textContent=`Karte ${pos+1} von ${queue.length}`;document.getElementById("kind").textContent=state.cards[current]?.seen?"Wiederholung":"Neu";document.getElementById("prompt").textContent=d[0];document.getElementById("hint").textContent="Was bedeutet das auf Deutsch?";document.getElementById("typed").classList.remove("hidden");document.getElementById("typed").value="";document.getElementById("choices").innerHTML="";document.getElementById("feedback").style.display="none";document.getElementById("rate").classList.add("hidden");document.getElementById("check").classList.remove("hidden");document.getElementById("check").textContent="Antwort prüfen"}
+function check(){if(answered)return;let val=document.getElementById("typed").value.trim().toLowerCase();if(!val){document.getElementById("typed").focus();return}let target=data[current][1].toLowerCase();correct=val===target||target.startsWith(val)&&val.length>Math.min(5,target.length*.7);answered=true;let f=document.getElementById("feedback");f.style.display="block";f.className="feedback "+(correct?"good":"bad");f.innerHTML=(correct?"Richtig! ✓":"Noch nicht ganz.")+"<br><b>"+data[current][1]+"</b>";document.getElementById("check").classList.add("hidden");document.getElementById("rate").classList.remove("hidden")}
+function rate(n){let c=state.cards[current]||{seen:0,box:0};c.seen++;c.box=n===1?0:n===2?1:Math.min(4,c.box+1);let days=[1,2,4,8,16];c.next=new Date(Date.now()+days[c.box]*86400000).toISOString().slice(0,10);state.cards[current]=c;save();pos++;showCard()}
+document.getElementById("start").onclick=start;document.getElementById("check").onclick=check;document.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>rate(+b.dataset.rate));document.getElementById("typed").addEventListener("keydown",e=>{if(e.key==="Enter")check()});renderStats();renderWords();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>

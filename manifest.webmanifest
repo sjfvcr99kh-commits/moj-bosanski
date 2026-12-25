@@ -1,0 +1,9 @@
+{
+  "name": "Moj Bosanski – Dein Lerncoach",
+  "short_name": "Moj Bosanski",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fbfaf6",
+  "theme_color": "#174f46",
+  "icons": []
+}
